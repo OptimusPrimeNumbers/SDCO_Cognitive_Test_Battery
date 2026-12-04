@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: cognitive-test-battery
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:server
+    healthCheckPath: /
+    envVars:
+      - key: DEMO_MODE
+        value: "1"

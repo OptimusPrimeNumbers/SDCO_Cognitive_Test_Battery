@@ -1,0 +1,5 @@
+# Tilladte deltagernumre: ét nummer pr. linje (bogstaver A-Z, tal, - og _).
+# Linjer der starter med # ignoreres. Gem filen; ændringer virker med det samme.
+# Eksempel:
+# 1001
+# 1002
