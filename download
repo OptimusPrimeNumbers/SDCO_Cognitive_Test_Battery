@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.ipynb_checkpoints/
+cognitive_results/
+tilladte_deltagernumre.txt
+*.sqlite*
+*.db
+*.xlsx
+*.csv
+assets/sdco_logo.png
+.DS_Store

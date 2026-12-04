@@ -1,0 +1,3 @@
+# Kun fiktive eksempler. Kopiér til tilladte_deltagernumre.txt.
+DEMO001
+DEMO002
