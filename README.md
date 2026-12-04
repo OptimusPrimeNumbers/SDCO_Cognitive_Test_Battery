@@ -1,44 +1,11 @@
-# Cognitive Test Battery
+# Cognitive test battery
 
-Studiespecifik kognitiv testapplikation med dansk brugerflade. Lokal demonstration, ikke klinisk valideret og ikke beregnet til internetdrift.
+Flask/Gunicorn demonstration; not validated or approved for research data.
 
-## Tests
+Render: Python web service, build `pip install -r requirements.txt`, start `gunicorn app:server`. The supplied Gunicorn configuration uses one worker and four threads to preserve the process-local storage lock. Do not scale to multiple workers or instances.
 
-- Corsi Block Tapping (forward)
-- Trail Making Test (A og B)
-- Flanker (20 forsøg)
-- Picture Sequence Memory (3 runder)
+Set `DEMO_MODE=1` for fictitious participants or set `ALLOWED_IDS` to a comma-separated list. Without either, new participants are rejected. Set `DATA_DIR=/var/data` only after mounting a persistent disk there. Without a persistent disk, results may disappear. The blueprint does not provision a disk.
 
-Stimuli, rækkefølge og timing er bevaret fra originalkoden. Prøveforsøg indgår ikke i resultaterne.
+Local: install requirements, set DEMO_MODE=1 or ALLOWED_IDS, run `python app.py`, open http://localhost:10000. Gunicorn is intended for Linux/Render. Optional logo: assets/sdco_logo.png.
 
-## Installation og start
-
-Kræver Python 3.9+ og en moderne browser. Ingen eksterne pakker.
-
-```bash
-python app.py
-```
-
-Browseren åbnes automatisk på localhost med en ledig port. Stop med Ctrl+C. Kør fra terminalen, ikke som en enkelt notebook-celle.
-
-Kopiér `tilladte_deltagernumre.example.txt` til `tilladte_deltagernumre.txt` for at begrænse adgangen til fiktive demo-ID'er. Uden en udfyldt liste accepteres alle ID'er med gyldigt format (som i originalen). Listen er ikke autentifikation.
-
-Placér eventuelt et godkendt logo i `assets/sdco_logo.png`. Logoet er ikke medleveret.
-
-## Struktur
-
-- `app.py`: start af lokal server
-- `config.py`: stier, kolonner og deltager-ID-konfiguration
-- `server.py`: HTTP-endpoints `/`, `/check` og `/save`
-- `storage.py`: SQLite og Excel-eksport
-- `templates/index.html`: HTML
-- `static/style.css`: layout
-- `static/app.js`: testprotokol og autosave
-
-## Data
-
-`cognitive_results/` oprettes automatisk. SQLite (`autosave_responses_v4.sqlite3`) er den primære datakilde og indeholder svar og opsummeringer. Excel (`results.xlsx`) indeholder kun RESPONSE-rækker. Begge filer samt deltagerlisten er udelukket fra Git. Browserens events og pausevarighed sendes, men gemmes ikke særskilt af den oprindelige backend.
-
-## Sikkerhed og begrænsninger
-
-Kun lokal demonstration med syntetiske data. GitHub er til kildekode, ikke deltagerdata. GitHub Pages kan ikke køre Python-backend. Før forskningsdrift kræves godkendt hosting, autentifikation, adgangskontrol, TLS, sikker datalagring og validering af testprotokol og timing på tværs af enheder. Emoji-visning kan variere med operativsystem. Ingen licens er valgt; afklar rettigheder med institutionen før offentliggørelse.
+Do not upload participant data. The API does not provide production-grade authentication or rate limiting. SQLite stores response and summary rows; Excel exports RESPONSE rows only, as in the original.
